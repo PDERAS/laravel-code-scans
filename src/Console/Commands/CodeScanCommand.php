@@ -23,7 +23,7 @@ class CodeScanCommand extends Command
         $phpstan_cmd = [
             'vendor/bin/phpstan', 'analyse',
             '--no-progress',
-            '--memory-limit=512M',
+            '--memory-limit=' . config('laravel-code-scans.memory_limit', '512M'),
             '--level=' . config('laravel-code-scans.phpstan_level'),
             '--error-format=fabled',
             '--configuration=vendor/pderas/laravel-code-scans/phpstan.neon',
